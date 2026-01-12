@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NayaArt.id - Custom Artwork, Illustration & Creative Visual Art. Studio seni kreatif dengan kualitas handmade profesional.">
+    <meta name="keywords" content="custom artwork, illustration, seni, desain, custom art, nayaart">
+    <meta name="author" content="NayaArt.id">
     <title>NayaArt.id – Custom Artwork & Illustration Profesional</title>
     <style>
         * {
@@ -22,11 +25,16 @@
             --border-subtle: #e8e8e8;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: var(--text-dark);
             background-color: var(--primary-light);
+            overflow-x: hidden;
         }
 
         /* ===== HEADER & NAVIGATION ===== */
@@ -413,17 +421,15 @@
             border-radius: 12px;
             aspect-ratio: 1;
             cursor: pointer;
-            group: portfolio-item;
         }
 
-        .portfolio-item img {
+        .portfolio-item-bg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             transition: transform 0.4s ease;
         }
 
-        .portfolio-item:hover img {
+        .portfolio-item:hover .portfolio-item-bg {
             transform: scale(1.1) rotate(1deg);
         }
 
@@ -583,6 +589,7 @@
             color: var(--primary-light);
             font-weight: 700;
             font-size: 1.2rem;
+            flex-shrink: 0;
         }
 
         .author-info h5 {
@@ -739,4 +746,773 @@
 
         .contact-item-icon {
             font-size: 1.5rem;
-         
+            color: var(--accent-gold);
+            min-width: 30px;
+        }
+
+        .contact-item-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .contact-item-text a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-text a:hover {
+            color: #e5c158;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* ===== SCROLL TO TOP BUTTON ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-dark);
+            color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            font-size: 1.5rem;
+            border: none;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* ===== ANIMATION SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-container {
+                justify-content: space-between;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 1.5rem;
+                background: var(--primary-light);
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 2rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                width: calc(100% - 3rem);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(10px, 10px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -7px);
+            }
+
+            .hero {
+                min-height: 70vh;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 0.9rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .portfolio-grid,
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about,
+            .services,
+            .portfolio,
+            .why-us,
+            .testimonials {
+                padding: 60px 1.5rem;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta p {
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .btn-header {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                min-height: 60vh;
+                padding: 0 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.3rem;
+            }
+
+            .cta h2 {
+                font-size: 1.3rem;
+            }
+
+            .service-card,
+            .feature-card,
+            .testimonial-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .scroll-top {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">NayaArt.id</div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="https://wa.me/628980606733" class="btn-header" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>NayaArt.id<br><span>Art That Speaks Emotion</span></h1>
+            <p>Custom Artwork, Illustration & Creative Visual Art</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})">
+                    Lihat Portofolio
+                </button>
+                <a href="https://wa.me/628980606733" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section class="about" id="about">
+        <h2 class="section-title">Tentang NayaArt</h2>
+        <p class="section-subtitle">Kami adalah studio seni kreatif yang berdedikasi menciptakan karya visual berkualitas tinggi dengan sentuhan personal</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Seni adalah Ekspresi Sejati</h3>
+                <p>NayaArt.id lahir dari passion mendalam terhadap seni dan kreativitas. Kami percaya bahwa setiap karya seni harus menceritakan kisah unik, membawa emosi, dan mencerminkan identitas pemiliknya dengan sempurna.</p>
+                <p>Dengan pendekatan handmade dan customization penuh, kami menghadirkan artwork yang bukan hanya indah dipandang, tetapi juga bermakna mendalam. Setiap goresan, warna, dan detail dirancang dengan penuh perhatian dan cinta terhadap seni.</p>
+                <p>Tim kami terdiri dari ilustrator dan seniman profesional yang siap mewujudkan visi kreatifmu menjadi karya nyata yang menakjubkan.</p>
+            </div>
+            <div class="about-image">🎨</div>
+        </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <h2 class="section-title">Layanan Kami</h2>
+            <p class="section-subtitle">Kami menawarkan berbagai jenis layanan seni profesional untuk memenuhi kebutuhan kreatifmu</p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">✏️</div>
+                    <h3>Custom Illustration</h3>
+                    <p>Ilustrasi original yang dibuat khusus sesuai konsep dan karaktermu. Dari karakter, portrait, hingga scene yang penuh detail dan warna.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🎭</div>
+                    <h3>Lukisan & Artwork</h3>
+                    <p>Karya lukisan berkualitas tinggi dengan berbagai medium dan teknik. Setiap lukisan adalah masterpiece yang siap menghiasi ruangan istimewamu.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🏠</div>
+                    <h3>Dekorasi Seni</h3>
+                    <p>Transformasi ruangan dengan artwork dekoratif yang elegan dan artistik. Kami membantu menciptakan suasana yang sesuai dengan kepribadianmu.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">📱</div>
+                    <h3>Artwork untuk UMKM</h3>
+                    <p>Konsultasi dan pembuatan visual branding untuk bisnis. Kami bantu UMKM tampil profesional dengan artwork dan desain visual yang memukau.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">👤</div>
+                    <h3>Portrait Digital</h3>
+                    <p>Portrait profesional hasil scan digital dengan presisi tinggi. Sempurna untuk koleksi pribadi atau hadiah istimewa untuk orang tersayang.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">✨</div>
+                    <h3>Visual Concept Art</h3>
+                    <p>Konsep visual profesional untuk project, campaign, atau portfolio kreatifmu. Kami transform ide menjadi visual yang stunning dan impactful.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Galeri Karya Kami</h2>
+        <p class="section-subtitle">Kumpulan karya terbaik yang pernah kami ciptakan untuk klien di seluruh Indonesia</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #d4af37 0%, #8b7355 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Custom Illustration</h4>
+                        <p>Character Design</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #8b7355 0%, #d4af37 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Abstract Painting</h4>
+                        <p>Modern Art</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #6b5344 0%, #a89968 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Digital Art</h4>
+                        <p>Landscape</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #a89968 0%, #6b5344 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Portrait Series</h4>
+                        <p>Digital Portrait</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #d4af37 0%, #6b5344 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Branding Art</h4>
+                        <p>UMKM Concept</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item reveal">
+                <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #4a3f35 0%, #d4af37 100%);"></div>
+                <div class="portfolio-overlay">
+                    <div class="portfolio-text">
+                        <h4>Fine Art</h4>
+                        <p>Handmade Collection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENGAPA PILIH NAYAART -->
+    <section class="why-us">
+        <div class="why-us-container">
+            <h2 class="section-title">Mengapa Pilih NayaArt?</h2>
+            <p class="section-subtitle">Komitmen kami untuk memberikan yang terbaik dalam setiap karya seni yang kami ciptakan</p>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎨</div>
+                    <h4>Handmade & Original</h4>
+                    <p>Setiap karya adalah hasil tangan profesional. Tidak ada template atau copy-paste. Karya yang truly personal dan unique untuk dirimu.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Custom Sesuai Keinginan</h4>
+                    <p>Kami mendengarkan visi kreatifmu dengan seksama. Revisi penuh hingga kamu benar-benar puas dengan hasilnya. Kolaborasi yang harmonis.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">✨</div>
+                    <h4>Detail & Berkualitas</h4>
+                    <p>Perhatian pada setiap detail adalah prioritas kami. Material berkualitas tinggi dan teknik profesional untuk hasil yang outstanding.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💬</div>
+                    <h4>Konsultasi Ramah</h4>
+                    <p>Tim kami siap konsultasi gratis dan memberikan saran terbaik. Kami explain proses dengan detail agar kamu paham setiap tahapannya.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">⏱️</div>
+                    <h4>Proses yang Jelas</h4>
+                    <p>Dari brainstorm hingga final delivery, semua transparan. Update regular dan komunikasi terbuka di setiap tahap pengerjaan.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">💎</div>
+                    <h4>Value for Money</h4>
+                    <p>Harga yang kompetitif tanpa mengorbankan kualitas. Investasi terbaik untuk karya seni yang akan bertahan selamanya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Apa Kata Klien Kami</h2>
+            <p class="section-subtitle">Kepuasan dan kepercayaan klien adalah achievement terbesar kami</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"NayaArt benar-benar memahami visi saya. Hasilnya beyond expectations! Setiap detail sempurna dan delivery tepat waktu. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h5>Raisa Santoso</h5>
+                            <p>Kolektor Seni</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Saya order artwork untuk branding UMKM saya. Hasilnya sangat profesional dan ceritanya cocok banget dengan brand identity kami. Terima kasih NayaArt!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AB</div>
+                        <div class="author-info">
+                            <h5>Ayu Budi</h5>
+                            <p>Owner Clothing Brand</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Custom portrait dari NayaArt adalah hadiah paling berkesan yang pernah saya berikan. Kualitas gambarnya luar biasa detail dan penuh makna. Perfect!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DP</div>
+                        <div class="author-info">
+                            <h5>Dimas Pratama</h5>
+                            <p>Pelanggan Setia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Profesional banget dalam handling project. Komunikasi yang lancar, revisi yang responsif, dan hasil akhir yang memuaskan. Worth every rupiah!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MK</div>
+                        <div class="author-info">
+                            <h5>Maya Kusuma</h5>
+                            <p>Content Creator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Saya skeptis dengan artwork online. Tapi NayaArt terbukti. Hasilnya berkualitas tinggi, packaging rapi, dan tampilannya bagus di rumah. Bikin bahagia!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LW</div>
+                        <div class="author-info">
+                            <h5>Luna Wijaya</h5>
+                            <p>Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Tim NayaArt tidak hanya artist, tapi juga good listener. Mereka understand apa yang saya mau dan execute dengan sempurna. Seni murni dan profesional!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RH</div>
+                        <div class="author-info">
+                            <h5>Rendra Hendrawan</h5>
+                            <p>Art Collector</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Wujudkan Karya Seni Impianmu</h2>
+            <p>Jangan tunda lagi. Hubungi kami sekarang dan konsultasikan ide kreatifmu. Tim NayaArt siap membantu mewujudkan visi artistikmu menjadi karya nyata yang memukau.</p>
+            <a href="https://wa.me/628980606733" class="btn btn-cta" target="_blank" rel="noopener noreferrer">💬 Hubungi via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>NayaArt.id</h4>
+                <p>Studio seni kreatif yang menghadirkan custom artwork dan illustration berkualitas tinggi. Setiap karya adalah ekspresi emosi dan kreativitas sejati.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/nayaart.id" title="Instagram NayaArt.id" target="_blank" rel="noopener noreferrer">📷</a>
+                    <a href="https://wa.me/628980606733" title="WhatsApp NayaArt.id" target="_blank" rel="noopener noreferrer">💬</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Navigasi</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Layanan</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Custom Illustration</a></li>
+                    <li><a href="#services">Lukisan & Artwork</a></li>
+                    <li><a href="#services">Dekorasi Seni</a></li>
+                    <li><a href="#services">Portrait Digital</a></li>
+                    <li><a href="#services">Branding Visual</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">💬</div>
+                        <div class="contact-item-text">
+                            <strong>WhatsApp:</strong><br>
+                            <a href="https://wa.me/628980606733" target="_blank" rel="noopener noreferrer">+62 898 0606 733</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📷</div>
+                        <div class="contact-item-text">
+                            <strong>Instagram:</strong><br>
+                            <a href="https://instagram.com/nayaart.id" target="_blank" rel="noopener noreferrer">@nayaart.id</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div class="contact-item-text">
+                            <strong>Email:</strong><br>
+                            <a href="mailto:hello@nayaart.id">hello@nayaart.id</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 NayaArt.id - Custom Artwork & Illustration. All rights reserved. | Dibuat dengan 💚 untuk pecinta seni.</p>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        'use strict';
+
+        // ===== MOBILE MENU TOGGLE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== SMOOTH SCROLLING =====
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== HEADER SHADOW ON SCROLL =====
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // ===== SCROLL TO TOP BUTTON =====
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+
+        scrollTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== REVEAL ANIMATION ON SCROLL =====
+        const reveals = document.querySelectorAll('.reveal');
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            reveals.forEach(function(reveal) {
+                observer.observe(reveal);
+            });
+        } else {
+            // Fallback for older browsers
+            reveals.forEach(function(reveal) {
+                reveal.classList.add('active');
+            });
+        }
+
+        // ===== RIPPLE EFFECT ON BUTTONS =====
+        document.querySelectorAll('.btn').forEach(function(button) {
+            button.addEventListener('click', function(e) {
+                if (e.clientX === 0 && e.clientY === 0) return; // Skip for keyboard clicks
+
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple-animation 0.6s ease-out';
+
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(function() {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // ===== LAZY LOAD IMAGES =====
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                        }
+                        img.style.opacity = '1';
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img').forEach(function(img) {
+                if (!img.src || img.src.startsWith('data:')) {
+                    return; // Skip placeholder images
+                }
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
